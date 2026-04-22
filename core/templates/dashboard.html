@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-4">
+    {% for alert in alerts %}
+    <div class="alert alert-danger border-0 shadow-sm rounded-pill px-4 mb-4" role="alert">
+        <span class="material-symbols-outlined align-middle me-2">error</span> {{ alert }}
+    </div>
+    {% endfor %}
+
+    <div class="row g-4 mb-4 text-center">
+        <div class="col-md-4">
+            <div class="glass-card p-4 border-bottom border-success border-4" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: 25px;">
+                <p class="text-muted small mb-1">Total Income</p>
+                <h2 class="fw-bold text-success">₹ {{ total_income }}</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card p-4 border-bottom border-danger border-4" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: 25px;">
+                <p class="text-muted small mb-1">Total Expense</p>
+                <h2 class="fw-bold text-danger">₹ {{ total_expense }}</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card p-4 border-bottom border-primary border-4" style="background: rgba(138, 21, 188, 0.1); backdrop-filter: blur(10px); border-radius: 25px;">
+                <p class="text-muted small mb-1">Remaining Balance</p>
+                <h2 class="fw-bold" style="color: rgba(138, 21, 188, 1);">₹ {{ balance }}</h2>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-8">
+            <div class="glass-card p-4 h-100" style="border-radius: 30px; background: rgba(255,255,255,0.15);">
+                <h5 class="fw-bold mb-4">Income vs Expense Analytics</h5>
+                <canvas id="dashboardChart" height="120"></canvas>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card p-4 h-100" style="border-radius: 30px; background: rgba(138, 21, 188, 0.05);">
+                <h5 class="fw-bold mb-4">Quick Actions</h5>
+                <div class="d-grid gap-3">
+                    <a href="{% url 'income' %}" class="btn btn-outline-success rounded-pill py-2">+ Add Income</a>
+                    <a href="{% url 'expense' %}" class="btn btn-outline-danger rounded-pill py-2">+ Add Expense</a>
+                    <a href="{% url 'ai_assistant' %}" class="btn text-white rounded-pill py-2" style="background: rgba(138, 21, 188, 0.9);">Ask Miya</a>
+                    <a href="{% url 'health_report' %}" class="btn btn-outline-dark rounded-pill py-2">📊 Health Report</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fixed-bottom p-4 d-flex justify-content-end align-items-end" style="z-index: 1050; pointer-events: none;">
+        
+        <div class="glass-card p-3 shadow-lg" 
+             style="max-width: 300px; background: rgba(138, 21, 188, 0.95); color: white; border-radius: 20px 20px 0 20px; pointer-events: auto; 
+                    margin-bottom: 60px; margin-right: -40px;"> 
+            
+            <p class="small mb-2"><strong>Miya's AI Insights:</strong></p>
+            <ul class="list-unstyled small mb-2" style="font-size: 0.85rem; line-height: 1.4;">
+                {% for tip in ai_advice %}
+                    <li class="mb-1">✨ {{ tip }}</li>
+                {% empty %}
+                    <li>Add more data for deep insights!</li>
+                {% endfor %}
+            </ul>
+
+            {% if prediction %}
+            <div class="mt-2 pt-2 border-top border-light" style="font-size: 0.75rem; opacity: 0.9;">
+                <strong>Next Month Trend:</strong> ₹ {{ prediction }}
+            </div>
+            {% endif %}
+
+            {% if category_predictions and category_predictions.increasing %}
+            <div class="mt-1" style="font-size: 0.7rem; opacity: 0.85;">
+                📈 Rising: {{ category_predictions.increasing|join:", " }}
+            </div>
+            {% endif %}
+        </div>
+
+        <div style="pointer-events: auto;">
+            <a href="{% url 'ai_assistant' %}">
+                <img src="{% static 'images/miya3.png' %}" alt="Miya" 
+                     style="width: 200px; transform-origin: bottom center; animation: eye-blink 4s infinite;"> 
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Miya Eye Blink Animation */
+    @keyframes eye-blink {
+        0%,
+        90%,
+        100% {
+            transform: scaleY(1);
+            filter: brightness(1);
+        }
+
+        93%,
+        96% {
+            transform: scaleY(0.98);
+            filter: brightness(0.9);
+        }
+    }
+
+    ::placeholder {
+        color: rgba(255, 255, 255, 0.7) !important;
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const ctx = document.getElementById('dashboardChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Total Income', 'Total Expense'],
+                datasets: [{
+                    data: [{{ total_income }}, {{ total_expense }}], // Data from views.py
+                    backgroundColor: ['rgba(40, 167, 69, 0.7)', 'rgba(220, 53, 69, 0.7)'],
+                    borderRadius: 15
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    });
+</script>
+<div class="glass-card p-4 mt-4">
+    <h5 class="fw-bold mb-3">Savings Goals</h5>
+    {% for goal in goals %}
+        <div class="mb-3">
+            <div class="d-flex justify-content-between small">
+                <span>{{ goal.goal_name }}</span>
+                <span>₹{{ goal.current_savings|floatformat:0 }} / ₹{{ goal.target_amount|floatformat:0 }}</span>
+            </div>
+            <div class="progress" style="height: 8px; background: rgba(0,0,0,0.1);">
+                <div class="progress-bar {% if goal.progress_percent >= 100 %}bg-success{% elif goal.progress_percent >= 50 %}bg-info{% else %}bg-warning{% endif %}" style="width: {{ goal.progress_percent }}%;"></div>
+            </div>
+            <div class="d-flex justify-content-between" style="font-size: 0.7rem; color: #999;">
+                <span>{{ goal.progress_percent }}% done</span>
+                <span>Remaining: ₹{{ goal.remaining_amount|floatformat:0 }}</span>
+                {% if goal.monthly_required %}
+                <span>Need ₹{{ goal.monthly_required|floatformat:0 }}/mo</span>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <p class="text-muted small">No goals set yet.</p>
+    {% endfor %}
+</div>
+
+<!-- Budget Usage Section -->
+{% if budget_list %}
+<div class="glass-card p-4 mt-4">
+    <h5 class="fw-bold mb-3">Budget Usage</h5>
+    {% for bg in budget_list %}
+        <div class="mb-3">
+            <div class="d-flex justify-content-between small">
+                <span>
+                    {{ bg.category_name }}
+                    {% if bg.over_budget %}<span class="badge bg-danger rounded-pill ms-1" style="font-size: 0.65rem;">Exceeded</span>{% endif %}
+                </span>
+                <span>₹{{ bg.used_amount|floatformat:0 }} / ₹{{ bg.limit_amount|floatformat:0 }}</span>
+            </div>
+            <div class="progress" style="height: 8px; background: rgba(0,0,0,0.1);">
+                <div class="progress-bar {% if bg.over_budget %}bg-danger{% elif bg.usage_percent >= 80 %}bg-warning{% else %}bg-success{% endif %}" style="width: {{ bg.usage_percent }}%;"></div>
+            </div>
+            <div class="d-flex justify-content-between" style="font-size: 0.7rem; color: #999;">
+                <span>{{ bg.usage_percent }}% used</span>
+                {% if bg.over_budget %}
+                <span class="text-danger">Over by ₹{{ bg.remaining|floatformat:0 }}</span>
+                {% else %}
+                <span>Left: ₹{{ bg.remaining|floatformat:0 }}</span>
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

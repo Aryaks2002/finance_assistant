@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    /* Premium Purple Glazing Button */
+    .btn-premium-purple {
+        background-color: rgba(138, 21, 188, 0.9) !important;
+        color: white !important;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .btn-premium-purple:hover {
+        background-color: rgba(138, 21, 188, 1) !important;
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(138, 21, 188, 0.4);
+    }
+
+    /* Glaze Shine Effect */
+    .btn-premium-purple::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -60%;
+        width: 20%;
+        height: 200%;
+        background: rgba(255, 255, 255, 0.4);
+        transform: rotate(30deg);
+        transition: all 0.6s ease;
+    }
+
+    .btn-premium-purple:hover::after {
+        left: 120%;
+    }
+
+    .purple-icon {
+        color: rgba(138, 21, 188, 0.9) !important;
+    }
+</style>
+<div class="container py-4">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success rounded-pill border-0 shadow-sm px-4 mb-4 text-center" 
+                 style="background: rgba(138, 21, 188, 0.2) !important; color: rgba(138, 21, 188, 1) !important; font-weight: bold;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-6">
+            <div class="glass-card p-4 text-center shadow-sm" style="background: rgba(138, 21, 188, 0.1); border-radius: 30px; border: 1px solid rgba(138, 21, 188, 0.2);">
+                <h6 style="color: rgba(138, 21, 188, 0.9);" class="fw-bold uppercase">Total Budgeted This Month</h6>
+                <h2 class="fw-bold mt-2" style="font-size: 3rem;">₹ {{ total_budget }}</h2>
+            </div>
+        </div>
+    </div>
+
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 90vh;">
+    <div class="coin-bg coin-top-left">
+        <span class="material-symbols-outlined purple-icon">track_changes</span>
+    </div>
+    <div class="coin-bg coin-bottom-right">
+        <span class="material-symbols-outlined purple-icon">ads_click</span>
+    </div>
+
+    <div class="glass-card p-5 shadow-lg w-100" style="max-width: 550px; border-radius: 40px; background: rgba(255,255,255,0.15); backdrop-filter: blur(25px); border: 1px solid rgba(255,255,255,0.3);">
+        <div class="text-center mb-4">
+            <div class="icon-circle mx-auto mb-3" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 20px; background-color: rgba(138, 21, 188, 0.9); color: white; box-shadow: 0 8px 20px rgba(138, 21, 188, 0.3);">
+                <span class="material-symbols-outlined">analytics</span>
+            </div>
+            <h2 class="fw-bold text-dark">Budget Planning</h2>
+            <p class="text-muted small">Set monthly limits to keep your spending in check.</p>
+        </div>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label fw-bold">Budget Category Name</label>
+                <input type="text" name="title" class="form-control rounded-pill border-0 px-4 shadow-sm" placeholder=" Monthly Grocery Limit" required>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label fw-bold">Budget Limit (₹)</label>
+                <input type="number" name="amount" class="form-control rounded-pill border-0 px-4 shadow-sm" placeholder=" 5000" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Used Amount (₹)</label>
+                <input type="number" name="used_amount" class="form-control rounded-pill border-0 px-4 shadow-sm" placeholder=" 3200" value="0" step="0.01">
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-bold">Select Month</label>
+                <input type="month" name="budget_month" class="form-control rounded-pill border-0 px-4 shadow-sm" placeholder=" 2026-03" required>
+            </div>
+            
+            <button type="submit" class="btn btn-premium-purple w-100 rounded-pill py-3 fw-bold shadow-lg">
+                Set Budget Limit
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Budget Usage List -->
+{% if budget_list %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="glass-card p-4 shadow-sm" style="border-radius: 30px; background: rgba(255,255,255,0.15); backdrop-filter: blur(25px);">
+                <h5 class="fw-bold mb-3">Your Budget Limits</h5>
+                {% for bg in budget_list %}
+                <div class="mb-3 pb-3 {% if not forloop.last %}border-bottom{% endif %}">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="fw-bold">
+                            {{ bg.category_name }}
+                            {% if bg.over_budget %}
+                            <span class="badge bg-danger rounded-pill ms-1" style="font-size: 0.65rem;">⚠ Exceeded</span>
+                            {% endif %}
+                        </span>
+                        <span class="small text-muted">{{ bg.month_year }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span>Used: ₹{{ bg.used_amount|floatformat:0 }} / Limit: ₹{{ bg.limit_amount|floatformat:0 }}</span>
+                        {% if bg.over_budget %}
+                        <span class="text-danger fw-bold">Over by ₹{{ bg.remaining|floatformat:0 }}</span>
+                        {% else %}
+                        <span class="text-success">₹{{ bg.remaining|floatformat:0 }} left</span>
+                        {% endif %}
+                    </div>
+                    <div class="progress" style="height: 8px; background: rgba(0,0,0,0.1); border-radius: 10px;">
+                        <div class="progress-bar {% if bg.over_budget %}bg-danger{% elif bg.usage_percent >= 80 %}bg-warning{% else %}bg-success{% endif %}" style="width: {{ bg.usage_percent }}%; border-radius: 10px;"></div>
+                    </div>
+                    <div class="text-end" style="font-size: 0.7rem; color: #999;">{{ bg.usage_percent }}% used</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

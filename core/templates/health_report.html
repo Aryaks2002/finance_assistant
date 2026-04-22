@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="glass-card p-4" style="border-radius: 25px; background: rgba(138, 21, 188, 0.08); backdrop-filter: blur(10px);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="fw-bold mb-1">
+                            <span class="material-symbols-outlined align-middle me-2" style="font-size: 32px;">health_metrics</span>
+                            Health Report
+                        </h3>
+                        <p class="text-muted small mb-0">Your complete financial health analysis and report download</p>
+                    </div>
+                    <a href="/api/smart-insights/report/" class="btn text-white rounded-pill px-4 py-2 shadow-sm" style="background: rgba(138, 21, 188, 0.9);">
+                        <span class="material-symbols-outlined align-middle me-1" style="font-size: 18px;">download</span>
+                        Download Report
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Financial Health Score Card -->
+    {% if health_score %}
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="glass-card p-4" style="border-radius: 25px; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">
+                        <span class="material-symbols-outlined align-middle me-1">monitoring</span>
+                        Financial Health Score
+                    </h5>
+                    <span class="badge rounded-pill px-3 py-2 {% if health_score.score >= 70 %}bg-success{% elif health_score.score >= 40 %}bg-warning text-dark{% else %}bg-danger{% endif %}" style="font-size: 1rem;">
+                        {{ health_score.score }}/100
+                    </span>
+                </div>
+                <div class="progress mb-3" style="height: 12px; background: rgba(0,0,0,0.1); border-radius: 10px;">
+                    <div class="progress-bar {% if health_score.score >= 70 %}bg-success{% elif health_score.score >= 40 %}bg-warning{% else %}bg-danger{% endif %}" 
+                         style="width: {{ health_score.score }}%; border-radius: 10px;"></div>
+                </div>
+                <p class="small text-muted mb-0">{{ health_score.label }} — 
+                    Savings {{ health_score.savings_component }}/25 · 
+                    Expense {{ health_score.expense_component }}/25 · 
+                    Goals {{ health_score.goal_component }}/20 · 
+                    Budget {{ health_score.budget_component }}/15
+                </p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="glass-card p-4" style="border-radius: 25px; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+                <h5 class="fw-bold mb-3">
+                    <span class="material-symbols-outlined align-middle me-1">notifications</span>
+                    Alerts & Notifications
+                    {% if notification_count > 0 %}
+                    <span class="badge bg-danger rounded-pill ms-2">{{ notification_count }}</span>
+                    {% endif %}
+                </h5>
+                {% if anomaly_alerts %}
+                    {% for anomaly in anomaly_alerts %}
+                    <div class="d-flex align-items-start mb-2">
+                        <span class="material-symbols-outlined text-warning me-2" style="font-size: 18px;">warning</span>
+                        <p class="small mb-0"><strong>{{ anomaly.category }}</strong>: ₹{{ anomaly.current_amount|floatformat:0 }} this month ({{ anomaly.deviation_percent }}% above avg)</p>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="small text-muted mb-0">✅ No anomalies detected. Your spending looks stable!</p>
+                {% endif %}
+                {% if notification_count > 0 %}
+                <a href="{% url 'ai_assistant' %}" class="btn btn-sm btn-outline-dark rounded-pill mt-2">View All Notifications</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Score Component Breakdown -->
+    {% if health_score %}
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="glass-card p-4 text-center" style="border-radius: 25px; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-bottom: 4px solid #28a745;">
+                <span class="material-symbols-outlined mb-2" style="font-size: 36px; color: #28a745;">savings</span>
+                <p class="text-muted small mb-1">Savings Rate</p>
+                <h4 class="fw-bold text-success">{{ health_score.savings_component }}/25</h4>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="glass-card p-4 text-center" style="border-radius: 25px; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-bottom: 4px solid #dc3545;">
+                <span class="material-symbols-outlined mb-2" style="font-size: 36px; color: #dc3545;">account_balance_wallet</span>
+                <p class="text-muted small mb-1">Expense Ratio</p>
+                <h4 class="fw-bold text-danger">{{ health_score.expense_component }}/25</h4>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="glass-card p-4 text-center" style="border-radius: 25px; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-bottom: 4px solid #17a2b8;">
+                <span class="material-symbols-outlined mb-2" style="font-size: 36px; color: #17a2b8;">flag</span>
+                <p class="text-muted small mb-1">Goal Progress</p>
+                <h4 class="fw-bold" style="color: #17a2b8;">{{ health_score.goal_component }}/20</h4>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="glass-card p-4 text-center" style="border-radius: 25px; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-bottom: 4px solid rgba(138, 21, 188, 1);">
+                <span class="material-symbols-outlined mb-2" style="font-size: 36px; color: rgba(138, 21, 188, 1);">receipt_long</span>
+                <p class="text-muted small mb-1">Budget Adherence</p>
+                <h4 class="fw-bold" style="color: rgba(138, 21, 188, 1);">{{ health_score.budget_component }}/15</h4>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Health Analysis & Recommendations -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-8">
+            <div class="glass-card p-4 h-100" style="border-radius: 25px; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+                <h5 class="fw-bold mb-3">
+                    <span class="material-symbols-outlined align-middle me-1">analytics</span>
+                    Health Analysis
+                </h5>
+                {% if health_score %}
+                <div class="mb-3">
+                    {% if health_score.score >= 70 %}
+                    <div class="d-flex align-items-start mb-2">
+                        <span class="material-symbols-outlined text-success me-2" style="font-size: 20px;">check_circle</span>
+                        <p class="small mb-0">Your financial health is <strong>{{ health_score.label }}</strong>. Keep up the great spending habits!</p>
+                    </div>
+                    <div class="d-flex align-items-start mb-2">
+                        <span class="material-symbols-outlined text-success me-2" style="font-size: 20px;">trending_up</span>
+                        <p class="small mb-0">Your savings rate is healthy. Consider investing surplus funds for long-term growth.</p>
+                    </div>
+                    {% elif health_score.score >= 40 %}
+                    <div class="d-flex align-items-start mb-2">
+                        <span class="material-symbols-outlined text-warning me-2" style="font-size: 20px;">info</span>
+                        <p class="small mb-0">Your financial health is <strong>{{ health_score.label }}</strong>. There's room for improvement.</p>
+                    </div>
+                    <div class="d-flex align-items-start mb-2">
+                        <span class="material-symbols-outlined text-warning me-2" style="font-size: 20px;">tips_and_updates</span>
+                        <p class="small mb-0">Try to reduce unnecessary expenses and set realistic budget limits to improve your score.</p>
+                    </div>
+                    {% else %}
+                    <div class="d-flex align-items-start mb-2">
+                        <span class="material-symbols-outlined text-danger me-2" style="font-size: 20px;">error</span>
+                        <p class="small mb-0">Your financial health is <strong>{{ health_score.label }}</strong>. Immediate attention is needed.</p>
+                    </div>
+                    <div class="d-flex align-items-start mb-2">
+                        <span class="material-symbols-outlined text-danger me-2" style="font-size: 20px;">priority_high</span>
+                        <p class="small mb-0">Focus on reducing expenses, staying within budgets, and building an emergency fund.</p>
+                    </div>
+                    {% endif %}
+
+                    {% if health_score.savings_component < 15 %}
+                    <div class="d-flex align-items-start mb-2">
+                        <span class="material-symbols-outlined text-warning me-2" style="font-size: 20px;">lightbulb</span>
+                        <p class="small mb-0"><strong>Savings Tip:</strong> Aim to save at least 20% of your income each month.</p>
+                    </div>
+                    {% endif %}
+
+                    {% if health_score.budget_component < 10 %}
+                    <div class="d-flex align-items-start mb-2">
+                        <span class="material-symbols-outlined text-warning me-2" style="font-size: 20px;">lightbulb</span>
+                        <p class="small mb-0"><strong>Budget Tip:</strong> Review your spending categories and tighten budget limits where overspending occurs.</p>
+                    </div>
+                    {% endif %}
+
+                    {% if health_score.goal_component < 12 %}
+                    <div class="d-flex align-items-start mb-2">
+                        <span class="material-symbols-outlined text-warning me-2" style="font-size: 20px;">lightbulb</span>
+                        <p class="small mb-0"><strong>Goals Tip:</strong> Break down large goals into smaller milestones and automate monthly savings.</p>
+                    </div>
+                    {% endif %}
+                </div>
+                {% else %}
+                <p class="text-muted small">Add some income and expense data to generate your health analysis.</p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card p-4 h-100" style="border-radius: 25px; background: rgba(138, 21, 188, 0.05); backdrop-filter: blur(10px);">
+                <h5 class="fw-bold mb-4">Quick Actions</h5>
+                <div class="d-grid gap-3">
+                    <a href="/api/smart-insights/report/" class="btn text-white rounded-pill py-2" style="background: rgba(138, 21, 188, 0.9);">
+                        <span class="material-symbols-outlined align-middle me-1" style="font-size: 18px;">download</span>
+                        📄 Download Full Report
+                    </a>
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline-dark rounded-pill py-2">
+                        <span class="material-symbols-outlined align-middle me-1" style="font-size: 18px;">dashboard</span>
+                        Back to Dashboard
+                    </a>
+                    <a href="{% url 'ai_assistant' %}" class="btn btn-outline-dark rounded-pill py-2">
+                        <span class="material-symbols-outlined align-middle me-1" style="font-size: 18px;">smart_toy</span>
+                        Ask Miya
+                    </a>
+                    <a href="{% url 'analytics' %}" class="btn btn-outline-dark rounded-pill py-2">
+                        <span class="material-symbols-outlined align-middle me-1" style="font-size: 18px;">bar_chart</span>
+                        View Analytics
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

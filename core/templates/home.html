@@ -1,0 +1,612 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .fintech-card {
+        position: relative;
+        height: 380px;
+        /* reduced height */
+        border-radius: 35px;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Smaller Image Area */
+    .card-img-bg {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 85%;
+        height: 180px;
+        border-radius: 25px;
+        background-size: cover;
+        background-position: center;
+        transition: 0.5s ease;
+        z-index: 1;
+    }
+
+    /* Soft Gradient Overlay */
+    .card-dark-overlay {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 85%;
+        height: 180px;
+        border-radius: 25px;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5));
+        z-index: 2;
+    }
+
+    /* Card Content */
+    .card-info {
+        position: absolute;
+        bottom: 25px;
+        width: 100%;
+        padding: 25px;
+        text-align: center;
+        z-index: 3;
+
+    }
+
+    .fintech-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .fintech-card:hover .card-img-bg {
+        transform: translateX(-50%) scale(1.05);
+    }
+
+    /* Button Modern Look */
+    .btn-glaze {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 10px 24px;
+        background: rgba(138, 21, 188, 0.9);
+        border-radius: 40px;
+        color: white;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .btn-glaze:hover {
+        background: black;
+        color: white;
+    }
+
+    /* Footer Base */
+    .footer-container {
+        position: relative;
+        margin-top: 150px;
+        /* Space for the floating card */
+        background: #ffffff;
+        color: #333;
+    }
+
+    /* Floating Newsletter Card */
+    .newsletter-card {
+        position: absolute;
+        top: -100px;
+        /* Pulls it up to overlap the previous section */
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 1000px;
+        background: linear-gradient(135deg, #6e48aa 0%, #9d50bb 100%);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+    }
+
+    .newsletter-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: white;
+    }
+
+    .newsletter-text h2 {
+        margin-top: 0;
+    }
+
+    .subscribe-form {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 5px;
+        border-radius: 50px;
+    }
+
+    .subscribe-form input {
+        background: transparent;
+        border: none;
+        padding: 10px 20px;
+        color: white;
+        width: 250px;
+        outline: none;
+    }
+
+    .subscribe-form input::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .subscribe-form button {
+        background: white;
+        color: #764ba2;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 50px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .newsletter-image img {
+        position: fixed;
+        /* fixed position on screen */
+
+        /* change position here */
+        left: auto;
+        /* use 0 for left side */
+        right: 50px;
+        /* use auto if not needed */
+        bottom: 0px;
+        /* distance from bottom */
+        top: auto;
+        /* use if needed */
+
+        /* size control */
+        width: 220px;
+        /* increase / decrease */
+        height: 300px;
+
+        /* extra settings */
+        z-index: 1;
+        opacity: 1;
+        filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+    }
+
+    /* Main Footer Area */
+    .footer-main {
+        padding: 150px 50px 30px 50px;
+        /* Top padding is large to account for the card */
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.5fr;
+        gap: 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .footer-logo {
+        color: #6e48aa;
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+
+    .footer-links h4,
+    .footer-contact h4 {
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .footer-links ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .footer-links li {
+        margin-bottom: 10px;
+        color: #666;
+        cursor: pointer;
+    }
+
+    .footer-divider {
+        border: 0;
+        border-top: 1px solid #eee;
+        margin: 40px 0 20px 0;
+    }
+
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        color: #888;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .legal-links a {
+        color: #888;
+        text-decoration: none;
+        margin-left: 20px;
+    }
+
+    /* Miya Home Positioning */
+    .miya-home-lean {
+        width: 340px;
+        /* High-quality width */
+        position: absolute;
+        bottom: -100px;
+        /* Aligns her feet with the card bottom */
+        left: -180px;
+        /* Moves her to the LEFT side of the RIGHT-aligned card */
+        z-index: 10;
+        /* Ensures she stays on top of the glass */
+        filter: drop-shadow(15px 20px 10px rgba(0, 0, 0, 0.1));
+        transition: all 0.3s ease;
+        pointer-events: none;
+        /* Allows users to click buttons behind her if needed */
+    }
+
+    .miya-home-lean-container:after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        /* Position right under her heels */
+        left: -80px;
+        /* Center it under her legs */
+        width: 180px;
+        /* The width of her standing area */
+        height: 20px;
+        /* Very thin oval */
+        background: rgba(0, 0, 0, 0.7);
+        /* Dark shadow */
+        border-radius: 50%;
+        /* Makes it an oval */
+        filter: blur(8px);
+        /* Softens the edges */
+        z-index: 5;
+        /* Behind her legs */
+    }
+
+    /* Adjust Content Area */
+    .content-area {
+        padding-left: 140px;
+        /* Creates space so text doesn't overlap her */
+    }
+
+    /* Container to help positioning */
+    .coin-wrapper {
+        position: relative;
+        display: inline-block;
+        margin-right: 120px;
+        /* Adjust this value to move the coin further LEFT */
+    }
+
+    /* 1. THE COIN & FLOATING ANIMATION */
+    .main-coin-hero {
+        width: 500px;
+        height: auto;
+        position: relative;
+        z-index: 2;
+        animation: floatLeft 4s ease-in-out infinite;
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
+    }
+
+    /* 2. THE UNDER SHADOW */
+    .coin-shadow {
+        width: 250px;
+        height: 45px;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 50%;
+        margin: -20px auto 0;
+        /* Positioned directly under the coin */
+        filter: blur(8px);
+        animation: shadowPulse 4s ease-in-out infinite;
+    }
+
+    /* 3. ANIMATION KEYFRAMES */
+    @keyframes floatLeft {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-30px);
+        }
+
+        /* Moves UP */
+    }
+
+    @keyframes shadowPulse {
+
+        0%,
+        100% {
+            transform: scale(1);
+            opacity: 0.4;
+        }
+
+        50% {
+            transform: scale(0.7);
+            opacity: 0.2;
+        }
+
+        /* Shadow shrinks as coin rises */
+    }
+</style>
+
+<div class="container-fluid">
+
+    <div class="container d-flex align-items-center justify-content-end" style="min-height: 90vh;">
+
+        <div class="coin-bg coin-top-left"><span class="material-symbols-outlined">currency_rupee</span></div>
+        <div class="coin-bg coin-bottom-right"><span class="material-symbols-outlined">currency_rupee</span></div>
+        <div class="coin-bg coin-mid-left"><span class="material-symbols-outlined">currency_rupee</span></div>
+        <div class="coin-bg coin-far-right"><span class="material-symbols-outlined">currency_rupee</span></div>
+
+        <div class="glass-card row align-items-center w-80 length-60 p-4 shadow-lg"
+            style="border-radius: 60px; width: 85%; min-height: 350px;">
+            <img src="{% static 'images/miya11.png' %}" class="miya-home-lean" alt="Miya">
+            <div class="col-md-7">
+                {% if user.is_authenticated %}
+                <h1 class="display-3 fw-bold text-dark">
+                    Welcome back, <br>
+                    <span style="color: rgba(138, 21, 188, 0.9);">{{ user.first_name|default:user.username }}!</span>
+                </h1>
+                <p class="fs-5 text-muted mt-4">Your Smart Finance Buddy is ready. Let's analyze your spending and reach
+                    those goals together.</p>
+                <a href="#modules-section"
+                    class="btn btn-dark btn-lg rounded-pill mt-4 px-5 py-3 fw-bold shadow-lg">Let's Start</a>
+                {% else %}
+                <h1 class="display-3 fw-bold text-dark">Smart Finance. <br> Smart Future. </h1>
+                <p class="fs-5 text-muted mt-4">MoneyMate is your AI-powered financial assistant that helps you track
+                    expenses and build smarter savings habits.</p>
+                <a href="{% url 'signup' %}"
+                    class="btn btn-dark btn-lg rounded-pill mt-4 px-5 py-3 fw-bold shadow-lg">Get Started</a>
+                {% endif %}
+            </div>
+
+            <div class="col-md-5 text-center position-relative">
+                <div class="coin-wrapper">
+                    <img src="{% static 'images/coin.png' %}" class="main-coin-hero" alt="Gold Coin">
+                    <div class="coin-shadow"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    {% if user.is_authenticated %}
+    <div id="modules-section" class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold display-4">Command Center</h2>
+            <p class="text-muted fs-5">Premium fintech tools at your fingertips.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="fintech-card" style="
+        background-image: url('{% static 'images/x1.png' %}'); 
+        background-size: 75%; 
+        /* CHANGE 1: Moves image UP (changed 5% to -10%) */
+        background-position: top -5px center; 
+        background-repeat: no-repeat; 
+        border: 2px solid #edf0eb;
+        display: flex;
+        
+        /* ADD THESE THREE LINES TO MOVE CONTENT TO BOTTOM */
+    display: flex; 
+    flex-direction: column; 
+    justify-content: flex-end;">
+
+                    <div class="card-info" style="padding-top: 220px; padding-bottom: 1px;">
+                        <h3 class="fw-bold text-purple">Income Tracker</h3>
+                        <p class="text-dark small">Record salary, business, and freelance earnings into your secure
+                            database.</p>
+                        <a href="{% url 'income' %}" class="btn-glaze">Set Income</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="fintech-card" style="
+        background-image: url('{% static 'images/2.png' %}'); 
+        background-size: 90%; 
+        background-position: top -5px center; 
+        background-repeat: no-repeat; 
+        border: 2px solid #edf0eb;
+        display: flex;
+        flex-direction: column; 
+        justify-content: flex-end;">
+
+                    <div class="card-info" style="padding-top: 220px; padding-bottom: 1px;">
+                        <h3 class="fw-bold text-purple">Expense Control</h3>
+                        <p class="text-dark small">Monitor daily spending across different categories automatically.</p>
+                        <a href="{% url 'expense' %}" class="btn-glaze">View Expenses</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="fintech-card" style="
+        background-image: url('{% static 'images/3.png' %}'); 
+        background-size: 95%; 
+        /* CHANGE 1: Moves image UP (changed 5% to -10%) */
+        background-position: top -5px center; 
+        background-repeat: no-repeat; 
+        border: 2px solid #edf0eb;
+        display: flex;
+        
+        /* ADD THESE THREE LINES TO MOVE CONTENT TO BOTTOM */
+    display: flex; 
+    flex-direction: column; 
+    justify-content: flex-end;">
+                    <div class="card-info" style="padding-top: 220px; padding-bottom: 1px;">
+                        <h3 class="fw-bold text-black">Budget Planning</h3>
+                        <p class="text-black-100 small">Set strict monthly limits and avoid overspending with smart
+                            alerts.</p>
+                        <a href="{% url 'budget' %}" class="btn-glaze">Set Limits</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="fintech-card" style="
+        background-image: url('{% static 'images/4.png' %}'); 
+        background-size: 85%; 
+        /* CHANGE 1: Moves image UP (changed 5% to -10%) */
+        background-position: top -5px center; 
+        background-repeat: no-repeat; 
+        border: 2px solid #edf0eb;
+        display: flex;
+        
+        /* ADD THESE THREE LINES TO MOVE CONTENT TO BOTTOM */
+    display: flex; 
+    flex-direction: column; 
+    justify-content: flex-end;">
+
+                    <div class="card-info" style="padding-top: 220px; padding-bottom: 1px;">
+                        <h3 class="fw-bold text-black">Savings Goals</h3>
+                        <p class="text-black-100 small">Define your dreams and track your progress percentage in
+                            real-time.</p>
+                        <a href="{% url 'savings' %}" class="btn-glaze">Set Goal</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="fintech-card" style="
+        background-image: url('{% static 'images/5.png' %}'); 
+        background-size: 95%; 
+        /* CHANGE 1: Moves image UP (changed 5% to -10%) */
+        background-position: top -1px center; 
+        background-repeat: no-repeat; 
+        border: 2px solid #edf0eb;
+        display: flex;
+        
+        /* ADD THESE THREE LINES TO MOVE CONTENT TO BOTTOM */
+    display: flex; 
+    flex-direction: column; 
+    justify-content: flex-end;">
+
+                    <div class="card-info" style="padding-top: 220px; padding-bottom: 1px;">
+                        <h3 class="fw-bold text-black">Reports & Data</h3>
+                        <p class="text-black-100 small">Visual deep-dives into your habits with high-end charts and
+                            reports.</p>
+                        <a href="{% url 'analytics' %}" class="btn-glaze">View Charts</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="fintech-card" style="background-image: url('{% static 'images/6.png' %}'); 
+        background-size: 105%; 
+        /* CHANGE 1: Moves image UP (changed 5% to -10%) */
+        background-position: top -55px center; 
+        background-repeat: no-repeat; 
+        border: 2px solid #edf0eb;
+        display: flex;
+        
+        /* ADD THESE THREE LINES TO MOVE CONTENT TO BOTTOM */
+     
+    flex-direction: column; 
+    justify-content: flex-end;">
+
+                    <div class="card-info" style="padding-top: 220px; padding-bottom: 1px;">
+                        <h3 class="fw-bold text-black">AI Finance Buddy</h3>
+                        <p class="text-black-100 small">Get personalized budgeting advice and smart financial
+                            suggestions.</p>
+
+                        <a href="{% url 'ai_assistant' %}" class="btn-glaze">Ask MoneyMate</a>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+<footer class="footer-container">
+    <div class="newsletter-card">
+        <div class="newsletter-content">
+            <div class="newsletter-text">
+                <h2>Stay Updated with Money Mate</h2>
+                <p>Subscribe to get the latest financial tips and smart saving alerts.</p>
+                <div class="subscribe-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit">Subscribe</button>
+                </div>
+            </div>
+            <div class="newsletter-image">
+                <img src="{% static 'images/ai_miya.png' %}" alt="Miya">
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-main">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3 class="footer-logo">Money Mate</h3>
+                <p>Your AI-powered personal finance assistant designed to help you track, save, and grow your wealth
+                    effortlessly.</p>
+                <div class="social-icons">
+                    <span>🌐</span> <span>📱</span> <span>✉️</span>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Modules</h4>
+                <ul>
+                    <li>Income Tracking</li>
+                    <li>Expense Management</li>
+                    <li>Budget Planning</li>
+                    <li>AI Chat Assistant</li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li>Help Center</li>
+                    <li>FAQs</li>
+                    <li>Contact Us</li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p>📍 Thrissur, Kerala</p>
+                <p>📧 support@moneymate.com</p>
+            </div>
+        </div>
+
+        <hr class="footer-divider">
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Arya K S. All rights reserved.</p>
+            <div class="legal-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+            </div>
+        </div>
+    </div>
+</footer>
+{% endblock %}

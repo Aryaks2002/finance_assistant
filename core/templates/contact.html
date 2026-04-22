@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="glass-card shadow-lg overflow-hidden" style="border-radius: 40px; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.3);">
+                <div class="row g-0">
+                    
+                    <div class="col-md-5 p-5 text-white d-flex flex-column justify-content-center" style="background: rgba(138, 21, 188, 0.9);">
+                        <h2 class="fw-bold mb-4">Get in Touch</h2>
+                        <p class="mb-5">Have questions about your budget or need help with Miya? We're here to help.</p>
+                        
+                        <div class="d-flex align-items-center mb-4">
+                            <span class="material-symbols-outlined me-3">location_on</span>
+                            <span>Kerala, India</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-4">
+                            <span class="material-symbols-outlined me-3">mail</span>
+                            <span>support@moneymate.ai</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-7 p-5 bg-white">
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold text-secondary">Your Name</label>
+                                <input type="text" name="name" class="form-control rounded-pill bg-light border-0 py-3 px-4" placeholder="Enter your name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold text-secondary">Email Address</label>
+                                <input type="email" name="email" class="form-control rounded-pill bg-light border-0 py-3 px-4" placeholder="name@example.com" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label small fw-bold text-secondary">Message</label>
+                                <textarea name="message" class="form-control rounded-3 bg-light border-0 py-3 px-4" rows="4" placeholder="How can we help you?" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-dark w-100 rounded-pill py-3 fw-bold shadow-lg" href="{% url 'home' %}">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="fixed-bottom p-4 d-flex justify-content-end align-items-end" style="z-index: 1050; pointer-events: none;">
+    <div class="glass-card p-3 mb-2 me-3 shadow-lg" style="max-width: 200px; background: rgba(138, 21, 188, 0.9); color: white; border-radius: 20px 20px 0 20px; pointer-events: auto;">
+        <p class="small mb-0">Need quick help? Ask me anything!</p>
+    </div>
+    <div style="pointer-events: auto;">
+<a href="{% url 'ai_assistant' %}">
+    <img src="{% static 'images/miya3.png' %}" alt="Miya" style="width: 180px;  transform-origin: bottom left; animation: eye-blink 4s infinite;">
+</a>    </div>
+</div>
+
+<style>
+    @keyframes eye-blink {
+        0%,
+        90%,
+        100% {
+            transform: scaleY(1);
+            filter: brightness(1);
+        }
+
+        93%,
+        96% {
+            transform: scaleY(0.98);
+            filter: brightness(0.9);
+        }
+    }
+</style>
+{% endblock %}

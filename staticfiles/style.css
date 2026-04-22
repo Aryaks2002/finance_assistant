@@ -1,0 +1,108 @@
+/* 1. Shifting Mesh Gradient Background */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f0f4ff 0%, #e0c3fc 30%, #efb9e0 60%, #2394c9 100%);
+    background-size: 400% 400%;
+    animation: meshGradient 15s ease infinite;
+    overflow-x: hidden;
+    position: relative;
+}
+
+@keyframes meshGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 2. Floating Money Elements in Background */
+body::after {
+    content: "💰 💵 💸 🪙";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    font-size: 50px;
+    opacity: 0.1;
+    z-index: -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 100px;
+    padding: 50px;
+    filter: blur(2px);
+}
+
+/* 3. Ultra-Clear Glass Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50px;
+    padding: 80px;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.08);
+}
+
+/* 4. High-End Typography */
+h1 {
+    font-size: 5rem;
+    font-weight: 800;
+    color: #1a1a1a;
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.btn-premium {
+    background: #0d1117;
+    color: white;
+    border-radius: 50px;
+    padding: 18px 45px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-premium:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    background: #21262d;
+}
+/* The Realistic 3D Rupee Coin */
+.classic-gold-coin {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    /* Realistic metallic gold gradient */
+    background: radial-gradient(circle at 30% 30%, #fff9c4 0%, #ffeb3b 20%, #fbc02d 50%, #f57f17 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: -60px;
+    right: 20px;
+    z-index: 20;
+    
+    /* 3D Thickness (Milled Edge) */
+    border: 4px solid #f9a825;
+    box-shadow: 
+        inset 0 4px 10px rgba(255, 255, 255, 0.8), /* Top highlight */
+        inset 0 -4px 10px rgba(0, 0, 0, 0.3),      /* Bottom shadow */
+        0 15px 35px rgba(0, 0, 0, 0.4),            /* Shadow on the card */
+        0 0 20px rgba(255, 215, 0, 0.3);           /* Gold glow */
+        
+    animation: realisticFloat 5s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+/* The Rupee Symbol with Engraved Effect */
+.coin-symbol {
+    font-size: 80px;
+    color: #bf8f00; /* Deep gold color */
+    font-variation-settings: 'FILL' 1, 'wght' 700;
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.5), -1px -1px 0px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes realisticFloat {
+    0%, 100% { transform: translateY(0) rotateY(0deg); }
+    50% { transform: translateY(-30px) rotateY(20deg); }
+}

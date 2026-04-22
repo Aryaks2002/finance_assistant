@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold display-5">Financial <span style="color: rgba(138, 21, 188, 0.9);">Analytics</span></h1>
+        <p class="text-muted">Visualizing your income, expenses, and category habits.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-7">
+            <div class="glass-card p-4 shadow-lg h-100" style="border-radius: 30px; background: rgba(255,255,255,0.15); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2);">
+                <h5 class="fw-bold mb-4">Total Income vs Total Expense</h5>
+                <canvas id="incomeExpenseChart"></canvas>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="glass-card p-4 shadow-lg h-100" style="border-radius: 30px; background: rgba(255,255,255,0.15); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2);">
+                <h5 class="fw-bold mb-4">Spending by Category</h5>
+                <canvas id="categoryPieChart"></canvas>
+            </div>
+        </div>
+
+        <div class="col-12 mt-4">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center" style="border-radius: 20px; background: rgba(138, 21, 188, 0.05); border: 1px solid rgba(138, 21, 188, 0.2);">
+                        <p class="text-muted small mb-1">Total Income</p>
+                        <h3 class="fw-bold text-success">₹ {{ total_income }}</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center" style="border-radius: 20px; background: rgba(220, 53, 69, 0.05); border: 1px solid rgba(220, 53, 69, 0.2);">
+                        <p class="text-muted small mb-1">Total Expenses</p>
+                        <h3 class="fw-bold text-danger">₹ {{ total_expense }}</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center" style="border-radius: 20px; background: rgba(0, 123, 255, 0.05); border: 1px solid rgba(0, 123, 255, 0.2);">
+                        <p class="text-muted small mb-1">Net Balance</p>
+                        <h3 class="fw-bold text-primary">₹ {{ balance }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-5">
+        <a href="{% url 'dashboard' %}" class="btn btn-dark rounded-pill px-5 py-3 fw-bold shadow-lg">Back to Personal Dashboard</a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // --- Bar Chart Logic ---
+        const ctxBar = document.getElementById('incomeExpenseChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: ['Income', 'Expense'],
+                datasets: [{
+                    label: 'Amount (₹)',
+                    // Corrected to match your views.py variables
+                    data: [{{ total_income }}, {{ total_expense }}],
+                    backgroundColor: ['rgba(40, 167, 69, 0.7)', 'rgba(220, 53, 69, 0.7)'],
+                    borderRadius: 15
+                }]
+            },
+            options: { 
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+
+        // --- Pie Chart Logic ---
+        const ctxPie = document.getElementById('categoryPieChart').getContext('2d');
+        new Chart(ctxPie, {
+            type: 'doughnut', 
+            data: {
+                labels: {{ labels|safe }},
+                datasets: [{
+                    data: {{ values|safe }},
+                    backgroundColor: [
+                        'rgba(138, 21, 188, 0.8)', 
+                        'rgba(54, 162, 235, 0.8)',
+                        'rgba(255, 206, 86, 0.8)',
+                        'rgba(75, 192, 192, 0.8)',
+                        'rgba(255, 99, 132, 0.8)'
+                    ]
+                }]
+            },
+            options: { responsive: true }
+        });
+    });
+</script>
+{% endblock %}

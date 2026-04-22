@@ -1,0 +1,428 @@
+/* 1. Shifting Mesh Gradient Background */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg,#f0f4ff ,hsl(271, 90%, 88%) , #efb9e0 ,#cf29ec 100%);
+    background-size: 400% 400%;
+    animation: meshGradient 15s ease infinite;
+    overflow-x: hidden;
+    position: relative;
+}
+
+@keyframes meshGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 2. Floating Money Elements in Background */
+body::after {
+    content: "💵  ";
+    position: fixed;
+    top: 200px; left: 10px;
+    width: 100%; height: 100%;
+    font-size: 50px;
+    opacity: 0.3;
+    z-index: -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 100px;
+    padding: 50px;
+    animation: realisticFloat 5s ease-in-out infinite;
+    transition: transform 0.3s ease;
+    
+}
+
+/* 3. Ultra-Clear Glass Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50px;
+    padding: 80px;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.08);
+}
+
+/* 4. High-End Typography */
+h1 {
+    font-size: 5rem;
+    font-weight: 800;
+    color: #1a1a1a;
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.btn-premium {
+    background: #0d1117;
+    color: white;
+    border-radius: 50px;
+    padding: 18px 45px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-premium:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    background: #21262d;
+}
+/* The Realistic 3D Rupee Coin */
+.classic-gold-coin {
+    width: 230px;
+    height: 250px;
+    border-radius: 50%;
+    /* Realistic metallic gold gradient */
+    background: radial-gradient(circle at 30% 30%, #fff9c4 0%, #ffeb3b 20%, #fbc02d 50%, #f57f17 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: -60px;
+    right: 20px;
+    z-index: 20;
+    
+    /* 3D Thickness (Milled Edge) */
+    border: 4px solid #f9a825;
+    box-shadow: 
+        inset 0 4px 10px rgba(255, 255, 255, 0.8), /* Top highlight */
+        inset 0 -4px 10px rgba(0, 0, 0, 0.3),      /* Bottom shadow */
+        0 15px 35px rgba(0, 0, 0, 0.4),            /* Shadow on the card */
+        0 0 20px rgba(255, 215, 0, 0.3);           /* Gold glow */
+        
+    animation: realisticFloat 5s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+/* The Rupee Symbol with Engraved Effect */
+.coin-symbol {
+    font-size: 80px;
+    color: #bf8f00; /* Deep gold color */
+    font-variation-settings: 'FILL' 1, 'wght' 700;
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.5), -1px -1px 0px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes realisticFloat {
+    0%, 100% { transform: translateY(0) rotateY(0deg); }
+    50% { transform: translateY(-30px) rotateY(20deg); }
+}
+/* Realistic Background Coins */
+.coin-bg {
+    position: absolute;
+    width: 80px; /* Smaller than the main coin */
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff9c4 0%, #fbc02d 50%, #f57f17 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #f9a825;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    z-index: -1; /* Place behind the card */
+    opacity: 0.8;
+}
+
+.coin-bg .material-symbols-outlined {
+    font-size: 40px;
+    color: #bf8f00;
+}
+
+/* Specific Positions for Floating Coins */
+.coin-top-left {
+    top: 15%;
+    left: 10%;
+    animation: floatingSlow 7s ease-in-out infinite;
+}
+
+.coin-bottom-right {
+    bottom: 20%;
+    right: 15%;
+    animation: floatingSlow 9s ease-in-out infinite;
+}
+
+@keyframes floatingSlow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-40px) rotate(15deg); }
+}
+/* Small Companion Coin Style */
+.classic-gold-coin-small {
+    width: 80px;  /* Smaller than the 140px big coin */
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff9c4 0%, #ffeb3b 20%, #fbc02d 50%, #f57f17 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    /* Positioned slightly lower and to the left of the big coin */
+    top: 20px; 
+    right: 140px; 
+    z-index: 15;
+    
+    border: 3px solid #f9a825;
+    box-shadow: 
+        inset 0 2px 5px rgba(255, 255, 255, 0.8),
+        0 10px 25px rgba(0, 0, 0, 0.3);
+        
+    /* Offset the animation so it feels natural */
+    animation: realisticFloat 6s ease-in-out infinite reverse; 
+}
+
+/* Small Rupee Symbol */
+.coin-symbol-small {
+    font-size: 45px !important;
+    color: #bf8f00;
+    font-variation-settings: 'FILL' 1, 'wght' 700;
+}
+/* Medium Distance Coin */
+.coin-mid-left {
+    top: 30%;
+    left: 20%;
+    width: 60px;
+    height: 60px;
+    opacity: 0.6;
+    filter: blur(1px); /* Slight blur for distance */
+    animation: floatingSlow 10s ease-in-out infinite;
+}
+
+/* Far Distance Coin (Very Blurry) */
+.coin-far-right {
+    top: 10%;
+    right: 5%;
+    width: 40px;
+    height: 40px;
+    opacity: 0.4;
+    filter: blur(3px); /* Heavier blur for far background */
+    animation: floatingSlow 12s ease-in-out infinite reverse;
+}
+
+/* Bottom Foreground-ish Coin */
+.coin-bottom-left {
+    bottom: 10%;
+    left: 15%;
+    width: 100px;
+    height: 100px;
+    opacity: 0.7;
+    animation: floatingSlow 8s ease-in-out infinite;
+}
+
+/* Keep your existing coin-bg base style, but ensure z-index is low */
+.coin-bg {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff9c4 0%, #fbc02d 50%, #f57f17 100%);
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    border: 2px solid #f9a825;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    z-index: -1; /* Behind the glass card */
+}
+/* Base Background Coin Container */
+.base-background-coins {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2; /* Deepest layer, behind everything */
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Realistic Background Rupee Style */
+.coin-bg {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff9c4, #fbc02d, #f57f17);
+    color: #bf8f00;
+    font-weight: 800;
+    border: 2px solid #f9a825;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    opacity: 0.6;
+}
+
+/* Individual Coin Positions & Blurs (Eazypayy Style) */
+.coin-1 { width: 100px; height: 100px; top: 10%; left: 5%; filter: blur(1px); animation: floatingSlow 10s infinite; }
+.coin-2 { width: 60px; height: 60px; top: 70%; left: 80%; filter: blur(3px); animation: floatingSlow 15s infinite reverse; }
+.coin-3 { width: 80px; height: 80px; top: 40%; left: 85%; filter:none; animation: floatingSlow 12s infinite; }
+.coin-4 { width: 50px; height: 50px; top: 80%; left: 10%; filter: blur(0px); animation: floatingSlow 18s infinite; }
+.coin-5 { width: 120px; height: 120px; top: 15%; left: 75%; filter: none; animation: floatingSlow 14s infinite alternate; }
+
+@keyframes floatingSlow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-50px) rotate(20deg); }
+}
+/* 3D CSS Rocket Styling */
+.rocket-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    animation: floatingRocket 4s ease-in-out infinite;
+}
+
+.css-rocket {
+    position: relative;
+    width: 60px;
+    height: 120px;
+}
+
+/* Rocket Main Body */
+.rocket-body {
+    width: 60px;
+    height: 100px;
+    background: linear-gradient(to right, #e0e0e0, #ffffff, #d0d0d0);
+    border-radius: 50% 50% 10% 10%;
+    position: relative;
+    border: 2px solid rgba(0,0,0,0.05);
+}
+
+/* Rocket Window */
+.rocket-window {
+    width: 25px;
+    height: 25px;
+    background: #a1c4fd;
+    border: 4px solid #4a4a4a;
+    border-radius: 50%;
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Rocket Fins */
+.rocket-fin {
+    width: 30px;
+    height: 50px;
+    background: #ff5f6d;
+    position: absolute;
+    bottom: 10px;
+    z-index: -1;
+}
+
+.left-fin {
+    left: -20px;
+    border-radius: 100% 0 0 20%;
+    transform: rotate(-10deg);
+}
+
+.right-fin {
+    right: -20px;
+    border-radius: 0 100% 20% 0;
+    transform: rotate(10deg);
+}
+
+/* Animated Rocket Fire */
+.rocket-fire {
+    width: 30px;
+    height: 40px;
+    background: linear-gradient(to bottom, #ff9a9e, #fad0c4, transparent);
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0 0 50% 50%;
+    animation: flicker 0.2s infinite alternate;
+}
+
+@keyframes flicker {
+    from { height: 35px; opacity: 0.8; }
+    to { height: 45px; opacity: 1; }
+}
+
+@keyframes floatingRocket {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+}
+
+.rocket-shadow-css {
+    width: 100px;
+    height: 20px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 50%;
+    filter: blur(8px);
+    margin-top: 60px;
+}
+/* Card Container */
+.fintech-module-card {
+    position: relative;
+    height: 380px;
+    border-radius: 25px; /* Premium Rounded Corners */
+    overflow: hidden;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: none;
+}
+
+/* 3D Zoom Effect */
+.module-image {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.6s ease;
+    z-index: 1;
+}
+
+.module-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.9) 100%);
+    z-index: 2;
+}
+
+.module-content {
+    position: absolute;
+    bottom: 0; left: 0; width: 100%;
+    padding: 30px;
+    z-index: 3;
+}
+
+.module-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+/* Hover Actions */
+.fintech-module-card:hover {
+    transform: translateY(-15px); /* Smooth Lift */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.fintech-module-card:hover .module-image {
+    transform: scale(1.15); /* Modern Zoom */
+}
+
+/* Premium Button in Card */
+.module-btn {
+    display: inline-block;
+    padding: 10px 25px;
+    background: white;
+    color: black;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+.module-btn:hover {
+    background: #f0f0f0;
+    color: #000;
+}

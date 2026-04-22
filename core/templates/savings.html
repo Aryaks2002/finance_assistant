@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .btn-premium-purple {
+        background-color: rgba(138, 21, 188, 0.9) !important;
+        color: white !important;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .btn-premium-purple:hover {
+        background-color: rgba(138, 21, 188, 1) !important;
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(138, 21, 188, 0.4);
+    }
+    .btn-premium-purple::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -60%;
+        width: 20%;
+        height: 200%;
+        background: rgba(255, 255, 255, 0.4);
+        transform: rotate(30deg);
+        transition: all 0.6s ease;
+    }
+    .btn-premium-purple:hover::after {
+        left: 120%;
+    }
+
+    .purple-icon {
+        color: rgba(138, 21, 188, 0.9) !important;
+    }
+</style>
+<div class="container py-4">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success rounded-pill border-0 shadow-sm px-4 mb-4 text-center" 
+                 style="background: rgba(138, 21, 188, 0.2) !important; color: rgba(138, 21, 188, 1) !important; font-weight: bold;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-6 text-center">
+            <div class="glass-card p-4 shadow-sm" style="background: rgba(138, 21, 188, 0.1); border-radius: 30px; border: 1px solid rgba(138, 21, 188, 0.2);">
+                <h6 style="color: rgba(138, 21, 188, 0.9);" class="fw-bold uppercase">Total Savings Target</h6>
+                <h2 class="fw-bold mt-2" style="font-size: 3.5rem;">₹ {{ total_goal_amount }}</h2>
+                <p class="text-muted small">Keep track of your dreams in one place.</p>
+            </div>
+        </div>
+    </div>
+
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 90vh;">
+    <div class="coin-bg coin-top-left"><span class="material-symbols-outlined purple-icon">savings</span></div>
+    <div class="coin-bg coin-bottom-right"><span class="material-symbols-outlined purple-icon">volunteer_activism</span></div>
+    <div class="coin-bg coin-bottom-left"><span class="material-symbols-outlined purple-icon">volunteer_activism</span></div>
+
+    <div class="glass-card p-5 shadow-lg w-100" style="max-width: 550px; border-radius: 40px; background: rgba(255,255,255,0.15); backdrop-filter: blur(25px); border: 1px solid rgba(255,255,255,0.3);">
+        <div class="text-center mb-4">
+            <div class="icon-circle mx-auto mb-3" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 20px; background-color: rgba(138, 21, 188, 0.9); color: white; box-shadow: 0 8px 20px rgba(138, 21, 188, 0.3);">
+                <span class="material-symbols-outlined">auto_graph</span>
+            </div>
+            <h2 class="fw-bold text-dark">Create Savings Goal</h2>
+            <p class="text-muted small">Define your dreams and track your progress in real-time.</p>
+        </div>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="create">
+            <div class="mb-3">
+                <label class="form-label fw-bold">Goal Name</label>
+                <input type="text" name="title" class="form-control rounded-pill border-0 px-4 shadow-sm" placeholder="e.g. New Gaming Laptop" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold">Target Amount (₹)</label>
+                <input type="number" name="target" class="form-control rounded-pill border-0 px-4 shadow-sm" placeholder="e.g. 75000" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold">Saved Amount (₹)</label>
+                <input type="number" name="saved_amount" class="form-control rounded-pill border-0 px-4 shadow-sm" placeholder="e.g. 5000" value="0" step="0.01">
+            </div>
+            <div class="mb-4">
+                <label class="form-label fw-bold">Target Date</label>
+                <input type="date" name="deadline" class="form-control rounded-pill border-0 px-4 shadow-sm" required>
+            </div>
+            <button type="submit" class="btn btn-premium-purple w-100 rounded-pill py-3 fw-bold shadow-lg">Start Saving</button>
+        </form>
+    </div>
+</div>
+
+<!-- Goal List with Progress -->
+{% if goal_list %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="glass-card p-4 shadow-sm" style="border-radius: 30px; background: rgba(255,255,255,0.15); backdrop-filter: blur(25px);">
+                <h5 class="fw-bold mb-3">Your Savings Goals</h5>
+                {% for goal in goal_list %}
+                <div class="mb-4 pb-3 {% if not forloop.last %}border-bottom{% endif %}">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <strong>{{ goal.goal_name }}</strong>
+                        <span class="small">₹{{ goal.current_savings|floatformat:0 }} / ₹{{ goal.target_amount|floatformat:0 }}</span>
+                    </div>
+                    <div class="progress mb-2" style="height: 10px; background: rgba(0,0,0,0.1); border-radius: 10px;">
+                        <div class="progress-bar {% if goal.progress_percent >= 100 %}bg-success{% elif goal.progress_percent >= 50 %}bg-info{% else %}bg-warning{% endif %}" style="width: {{ goal.progress_percent }}%; border-radius: 10px;"></div>
+                    </div>
+                    <div class="d-flex justify-content-between small text-muted mb-2">
+                        <span>{{ goal.progress_percent }}% done</span>
+                        <span>Remaining: ₹{{ goal.remaining_amount|floatformat:0 }}</span>
+                        {% if goal.monthly_required %}
+                        <span>₹{{ goal.monthly_required|floatformat:0 }}/month needed</span>
+                        {% endif %}
+                    </div>
+                    <div class="d-flex justify-content-between small text-muted mb-2">
+                        {% if goal.deadline %}
+                        <span>Deadline: {{ goal.deadline }}</span>
+                        {% endif %}
+                        {% if goal.days_left is not None %}
+                        <span>{% if goal.days_left > 0 %}{{ goal.days_left }} days left{% elif goal.days_left == 0 %}Due today!{% else %}Overdue by {{ goal.days_left|cut:"-" }} days{% endif %}</span>
+                        {% endif %}
+                        <span>Expected: {{ goal.expected_month }}</span>
+                    </div>
+                    <!-- Update saved amount -->
+                    <form method="POST" class="d-flex gap-2 mt-2">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="update_savings">
+                        <input type="hidden" name="goal_id" value="{{ goal.id }}">
+                        <input type="number" name="saved_amount" value="{{ goal.current_savings|floatformat:0 }}" class="form-control form-control-sm rounded-pill border-0 px-3 shadow-sm" style="max-width: 150px;" step="0.01">
+                        <button type="submit" class="btn btn-sm btn-premium-purple rounded-pill px-3">Update</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
